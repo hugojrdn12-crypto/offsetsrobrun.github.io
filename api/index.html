@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rob run offsets · api</title>
+<style>
+html,body{margin:0;background:#1e1e2e;color:#cdd6f4}
+html{scrollbar-width:none}
+body::-webkit-scrollbar{display:none;width:0;height:0}
+body{
+ font-family:Consolas,"Cascadia Mono","Courier New",monospace;
+ padding:16px 20px 48px;
+}
+h1{font-size:14px;font-weight:normal;color:#cba6f7;margin:0 0 6px}
+.sub{color:#a6adc8;font-size:11px;margin:0 0 14px}
+.sub a{color:#89b4fa;text-decoration:none}
+.sub a:hover{color:#b4befe}
+.status{color:#a6e3a1;font-size:12px;margin:0 0 12px}
+.status.err{color:#f38ba8}
+.meta{
+ color:#bac2de;font-size:12px;line-height:1.75;margin:0 0 16px;
+ border:1px solid #313244;background:#181825;padding:12px 14px;
+ border-radius:8px;
+ word-break:break-all;
+}
+.meta b{color:#89b4fa;font-weight:normal;display:inline-block;min-width:130px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+a.btn,button.btn{
+ font:inherit;font-size:12px;color:#cdd6f4;background:#313244;border:1px solid #45475a;
+ padding:7px 12px;cursor:pointer;text-decoration:none;display:inline-block;border-radius:8px
+}
+a.btn:hover,button.btn:hover{border-color:#b4befe;color:#b4befe;background:#45475a}
+.hint{color:#6c7086;font-size:11px;margin:14px 0 10px}
+.paste{
+ white-space:pre;
+ font-size:12px;
+ line-height:1.4;
+ color:#cdd6f4;
+ border:1px solid #313244;
+ background:#11111b;
+ padding:14px 16px;
+ max-height:62vh;
+ overflow:auto;
+ user-select:text;
+ border-radius:8px;
+ scrollbar-width:thin;
+ scrollbar-color:#45475a #11111b;
+}
+.paste::-webkit-scrollbar{width:8px;height:8px}
+.paste::-webkit-scrollbar-track{background:#11111b}
+.paste::-webkit-scrollbar-thumb{background:#45475a;border:2px solid #11111b;border-radius:8px}
+.paste::-webkit-scrollbar-thumb:hover{background:#585b70}
+.guide{
+ margin-top:18px;
+ color:#bac2de;
+ font-size:12px;
+ line-height:1.7;
+ border:1px solid #313244;
+ background:#181825;
+ padding:14px 16px;
+ border-radius:8px;
+}
+.guide h2{font-size:13px;font-weight:normal;color:#cba6f7;margin:14px 0 6px}
+.guide h2:first-child{margin-top:0}
+.guide code{color:#89b4fa}
+</style>
+</head>
+<body>
+<h1>auto update api</h1>
+<p class="sub" data-en="active offsets · back is the link" data-en-html="active offsets · <a href=&quot;../&quot;>back</a>" data-ru-html="актуальные оффсеты · <a href=&quot;../&quot;>назад</a>">active offsets · <a href="../">back</a></p>
+<p class="status" id="status">loading ...</p>
+<div class="meta" id="meta"></div>
+<div class="row">
+ <a class="btn" id="file" href="offsets.json">offsets.json</a>
+ <button class="btn" id="copy-url" type="button" data-en="copy url" data-ru="копировать ссылку">copy url</button>
+ <button class="btn" id="copy-json" type="button" data-en="copy json" data-ru="копировать json">copy json</button>
+</div>
+<p class="hint" data-en="GET this url. offsets is a map of name to integer. active is the current dump." data-ru="GET по этой ссылке. offsets это имя в число. active значит текущий дамп.">GET this url. offsets is a map of name to integer. active is the current dump.</p>
+<pre class="paste" id="paste">loading offsets.json ...</pre>
+<section class="guide" data-en-html="<h2>how to install</h2><p>The cheat uses one URL: <code>https://hugojrdn12-crypto.github.io/iaxoffsets.github.io/api/offsets.json</code>. On startup send a GET and do not take the response from cache. Parse the JSON. If <code>active</code> is not true, leave the local table alone.</p><p><code>offsets</code> is a name mapped to a number. The names match <code>offsets.hpp</code>: <code>battle_model_ti</code>, <code>cam_pos</code>, and the rest. Use the number in place of the hardcoded constant. Hex values in this response are already converted: <code>0x90</code> arrives as <code>144</code>.</p><p>Write the response to disk. If the network fails, read the last saved file and keep using it. Compare <code>dumped_at</code> with the copy the cheat already has. If the date is the same, do not rewrite the table.</p><h2>how it works</h2><p>This is the current selected list, not the old-version page and not the full <code>dump.cs</code>. The file does not calculate anything. It changes when a new dump is published. The cheat downloads it on startup or from its own button, and between launches it keeps the last successful copy.</p>" data-ru-html="<h2>как поставить</h2><p>В чите одна ссылка: <code>https://hugojrdn12-crypto.github.io/iaxoffsets.github.io/api/offsets.json</code>. При старте сделай GET и не бери ответ из кеша. Разбери JSON. Если <code>active</code> не true, локальную таблицу не трогай.</p><p><code>offsets</code> это имя в число. Имена те же, что в <code>offsets.hpp</code>: <code>battle_model_ti</code>, <code>cam_pos</code> и остальные. Подставь число вместо зашитого константного значения. Шестнадцатеричные в этом ответе уже переведены: <code>0x90</code> приходит как <code>144</code>.</p><p>Запиши ответ на диск. Если сеть не ответила, читай последний сохранённый файл и работай с ним. Сравни <code>dumped_at</code> с тем, что уже лежит у чита. Дата та же, таблицу заново не переписывай.</p><h2>как это работает</h2><p>Это актуальный выбранный список, не страница старых версий и не полный <code>dump.cs</code>. Файл сам ничего не считает. Он меняется, когда выкладывается новый дамп. Чит качает его на старте или по своей кнопке и между запусками держит последнюю удачную копию.</p>">
+<h2>how to install</h2>
+<p>The cheat uses one URL: <code>https://hugojrdn12-crypto.github.io/iaxoffsets.github.io/api/offsets.json</code>. On startup send a GET and do not take the response from cache. Parse the JSON. If <code>active</code> is not true, leave the local table alone.</p>
+<p><code>offsets</code> is a name mapped to a number. The names match <code>offsets.hpp</code>: <code>battle_model_ti</code>, <code>cam_pos</code>, and the rest. Use the number in place of the hardcoded constant. Hex values in this response are already converted: <code>0x90</code> arrives as <code>144</code>.</p>
+<p>Write the response to disk. If the network fails, read the last saved file and keep using it. Compare <code>dumped_at</code> with the copy the cheat already has. If the date is the same, do not rewrite the table.</p>
+<h2>how it works</h2>
+<p>This is the current selected list, not the old-version page and not the full <code>dump.cs</code>. The file does not calculate anything. It changes when a new dump is published. The cheat downloads it on startup or from its own button, and between launches it keeps the last successful copy.</p>
+</section>
+<script>
+function esc(s) {
+ return String(s).replace(/[&<>"']/g, function (c) {
+  return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+ });
+}
+async function load() {
+ var st = document.getElementById("status");
+ var metaEl = document.getElementById("meta");
+ var paste = document.getElementById("paste");
+ var url = new URL("offsets.json", location.href).href;
+ try {
+  var r = await fetch("offsets.json", { cache: "no-store" });
+  if (!r.ok) throw new Error("offsets.json " + r.status);
+  var j = await r.json();
+  var text = JSON.stringify(j, null, 2);
+  st.textContent = "ok · " + j.count + " · " + j.dumped_at;
+  metaEl.innerHTML =
+   "<div><b>GET</b> " + esc(url) + "</div>" +
+   "<div><b>Game</b> " + esc(j.game) + "</div>" +
+   "<div><b>Active</b> " + esc(j.active) + "</div>" +
+   "<div><b>Dumped At</b> " + esc(j.dumped_at) + "</div>" +
+   "<div><b>Count</b> " + esc(j.count) + "</div>";
+  paste.textContent = text;
+  document.getElementById("copy-url").onclick = function () {
+   navigator.clipboard.writeText(url);
+   st.textContent = "copied url";
+  };
+  document.getElementById("copy-json").onclick = function () {
+   navigator.clipboard.writeText(text);
+   st.textContent = "copied json";
+  };
+ } catch (e) {
+  st.className = "status err";
+  st.textContent = "fail: " + e;
+  paste.textContent = "fail load offsets.json";
+ }
+}
+load();
+</script>
+<script src="../lang.js"></script>
+</body>
+</html>
