@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>rob run offsets · api</title>
+<title>rob run offsets Â· api</title>
 <style>
 html,body{margin:0;background:#1e1e2e;color:#cdd6f4}
 html{scrollbar-width:none}
@@ -68,19 +68,19 @@ a.btn:hover,button.btn:hover{border-color:#b4befe;color:#b4befe;background:#4547
 </head>
 <body>
 <h1>auto update api</h1>
-<p class="sub" data-en="active offsets · back is the link" data-en-html="active offsets · <a href=&quot;../&quot;>back</a>" data-ru-html="актуальные оффсеты · <a href=&quot;../&quot;>назад</a>">active offsets · <a href="../">back</a></p>
+<p class="sub" data-en="active offsets Â· back is the link" data-en-html="active offsets Â· <a href=&quot;../&quot;>back</a>" data-ru-html="Ð°ÐºÑ‚ÑƒÐ°Ð»ÑŒÐ½Ñ‹Ðµ Ð¾Ñ„Ñ„ÑÐµÑ‚Ñ‹ Â· <a href=&quot;../&quot;>Ð½Ð°Ð·Ð°Ð´</a>">active offsets Â· <a href="../">back</a></p>
 <p class="status" id="status">loading ...</p>
 <div class="meta" id="meta"></div>
 <div class="row">
  <a class="btn" id="file" href="offsets.json">offsets.json</a>
- <button class="btn" id="copy-url" type="button" data-en="copy url" data-ru="копировать ссылку">copy url</button>
- <button class="btn" id="copy-json" type="button" data-en="copy json" data-ru="копировать json">copy json</button>
+ <button class="btn" id="copy-url" type="button" data-en="copy url" data-ru="ÐºÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ ÑÑÑ‹Ð»ÐºÑƒ">copy url</button>
+ <button class="btn" id="copy-json" type="button" data-en="copy json" data-ru="ÐºÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ json">copy json</button>
 </div>
-<p class="hint" data-en="GET this url. offsets is a map of name to integer. active is the current dump." data-ru="GET по этой ссылке. offsets это имя в число. active значит текущий дамп.">GET this url. offsets is a map of name to integer. active is the current dump.</p>
+<p class="hint" data-en="GET this url. offsets is a map of name to integer. active is the current dump." data-ru="GET Ð¿Ð¾ ÑÑ‚Ð¾Ð¹ ÑÑÑ‹Ð»ÐºÐµ. offsets ÑÑ‚Ð¾ Ð¸Ð¼Ñ Ð² Ñ‡Ð¸ÑÐ»Ð¾. active Ð·Ð½Ð°Ñ‡Ð¸Ñ‚ Ñ‚ÐµÐºÑƒÑ‰Ð¸Ð¹ Ð´Ð°Ð¼Ð¿.">GET this url. offsets is a map of name to integer. active is the current dump.</p>
 <pre class="paste" id="paste">loading offsets.json ...</pre>
-<section class="guide" data-en-html="<h2>how to install</h2><p>The cheat uses one URL: <code>https://hugojrdn12-crypto.github.io/iaxoffsets.github.io/api/offsets.json</code>. On startup send a GET and do not take the response from cache. Parse the JSON. If <code>active</code> is not true, leave the local table alone.</p><p><code>offsets</code> is a name mapped to a number. The names match <code>offsets.hpp</code>: <code>battle_model_ti</code>, <code>cam_pos</code>, and the rest. Use the number in place of the hardcoded constant. Hex values in this response are already converted: <code>0x90</code> arrives as <code>144</code>.</p><p>Write the response to disk. If the network fails, read the last saved file and keep using it. Compare <code>dumped_at</code> with the copy the cheat already has. If the date is the same, do not rewrite the table.</p><h2>how it works</h2><p>This is the current selected list, not the old-version page and not the full <code>dump.cs</code>. The file does not calculate anything. It changes when a new dump is published. The cheat downloads it on startup or from its own button, and between launches it keeps the last successful copy.</p>" data-ru-html="<h2>как поставить</h2><p>В чите одна ссылка: <code>https://hugojrdn12-crypto.github.io/iaxoffsets.github.io/api/offsets.json</code>. При старте сделай GET и не бери ответ из кеша. Разбери JSON. Если <code>active</code> не true, локальную таблицу не трогай.</p><p><code>offsets</code> это имя в число. Имена те же, что в <code>offsets.hpp</code>: <code>battle_model_ti</code>, <code>cam_pos</code> и остальные. Подставь число вместо зашитого константного значения. Шестнадцатеричные в этом ответе уже переведены: <code>0x90</code> приходит как <code>144</code>.</p><p>Запиши ответ на диск. Если сеть не ответила, читай последний сохранённый файл и работай с ним. Сравни <code>dumped_at</code> с тем, что уже лежит у чита. Дата та же, таблицу заново не переписывай.</p><h2>как это работает</h2><p>Это актуальный выбранный список, не страница старых версий и не полный <code>dump.cs</code>. Файл сам ничего не считает. Он меняется, когда выкладывается новый дамп. Чит качает его на старте или по своей кнопке и между запусками держит последнюю удачную копию.</p>">
+<section class="guide" data-en-html="<h2>how to install</h2><p>The cheat uses one URL: <code>https://hugojrdn12-crypto.github.io/offsetsrobrun.github.io/api/offsets.json</code>. On startup send a GET and do not take the response from cache. Parse the JSON. If <code>active</code> is not true, leave the local table alone.</p><p><code>offsets</code> is a name mapped to a number. The names match <code>offsets.hpp</code>: <code>battle_model_ti</code>, <code>cam_pos</code>, and the rest. Use the number in place of the hardcoded constant. Hex values in this response are already converted: <code>0x90</code> arrives as <code>144</code>.</p><p>Write the response to disk. If the network fails, read the last saved file and keep using it. Compare <code>dumped_at</code> with the copy the cheat already has. If the date is the same, do not rewrite the table.</p><h2>how it works</h2><p>This is the current selected list, not the old-version page and not the full <code>dump.cs</code>. The file does not calculate anything. It changes when a new dump is published. The cheat downloads it on startup or from its own button, and between launches it keeps the last successful copy.</p>" data-ru-html="<h2>ÐºÐ°Ðº Ð¿Ð¾ÑÑ‚Ð°Ð²Ð¸Ñ‚ÑŒ</h2><p>Ð’ Ñ‡Ð¸Ñ‚Ðµ Ð¾Ð´Ð½Ð° ÑÑÑ‹Ð»ÐºÐ°: <code>https://hugojrdn12-crypto.github.io/offsetsrobrun.github.io/api/offsets.json</code>. ÐŸÑ€Ð¸ ÑÑ‚Ð°Ñ€Ñ‚Ðµ ÑÐ´ÐµÐ»Ð°Ð¹ GET Ð¸ Ð½Ðµ Ð±ÐµÑ€Ð¸ Ð¾Ñ‚Ð²ÐµÑ‚ Ð¸Ð· ÐºÐµÑˆÐ°. Ð Ð°Ð·Ð±ÐµÑ€Ð¸ JSON. Ð•ÑÐ»Ð¸ <code>active</code> Ð½Ðµ true, Ð»Ð¾ÐºÐ°Ð»ÑŒÐ½ÑƒÑŽ Ñ‚Ð°Ð±Ð»Ð¸Ñ†Ñƒ Ð½Ðµ Ñ‚Ñ€Ð¾Ð³Ð°Ð¹.</p><p><code>offsets</code> ÑÑ‚Ð¾ Ð¸Ð¼Ñ Ð² Ñ‡Ð¸ÑÐ»Ð¾. Ð˜Ð¼ÐµÐ½Ð° Ñ‚Ðµ Ð¶Ðµ, Ñ‡Ñ‚Ð¾ Ð² <code>offsets.hpp</code>: <code>battle_model_ti</code>, <code>cam_pos</code> Ð¸ Ð¾ÑÑ‚Ð°Ð»ÑŒÐ½Ñ‹Ðµ. ÐŸÐ¾Ð´ÑÑ‚Ð°Ð²ÑŒ Ñ‡Ð¸ÑÐ»Ð¾ Ð²Ð¼ÐµÑÑ‚Ð¾ Ð·Ð°ÑˆÐ¸Ñ‚Ð¾Ð³Ð¾ ÐºÐ¾Ð½ÑÑ‚Ð°Ð½Ñ‚Ð½Ð¾Ð³Ð¾ Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ñ. Ð¨ÐµÑÑ‚Ð½Ð°Ð´Ñ†Ð°Ñ‚ÐµÑ€Ð¸Ñ‡Ð½Ñ‹Ðµ Ð² ÑÑ‚Ð¾Ð¼ Ð¾Ñ‚Ð²ÐµÑ‚Ðµ ÑƒÐ¶Ðµ Ð¿ÐµÑ€ÐµÐ²ÐµÐ´ÐµÐ½Ñ‹: <code>0x90</code> Ð¿Ñ€Ð¸Ñ…Ð¾Ð´Ð¸Ñ‚ ÐºÐ°Ðº <code>144</code>.</p><p>Ð—Ð°Ð¿Ð¸ÑˆÐ¸ Ð¾Ñ‚Ð²ÐµÑ‚ Ð½Ð° Ð´Ð¸ÑÐº. Ð•ÑÐ»Ð¸ ÑÐµÑ‚ÑŒ Ð½Ðµ Ð¾Ñ‚Ð²ÐµÑ‚Ð¸Ð»Ð°, Ñ‡Ð¸Ñ‚Ð°Ð¹ Ð¿Ð¾ÑÐ»ÐµÐ´Ð½Ð¸Ð¹ ÑÐ¾Ñ…Ñ€Ð°Ð½Ñ‘Ð½Ð½Ñ‹Ð¹ Ñ„Ð°Ð¹Ð» Ð¸ Ñ€Ð°Ð±Ð¾Ñ‚Ð°Ð¹ Ñ Ð½Ð¸Ð¼. Ð¡Ñ€Ð°Ð²Ð½Ð¸ <code>dumped_at</code> Ñ Ñ‚ÐµÐ¼, Ñ‡Ñ‚Ð¾ ÑƒÐ¶Ðµ Ð»ÐµÐ¶Ð¸Ñ‚ Ñƒ Ñ‡Ð¸Ñ‚Ð°. Ð”Ð°Ñ‚Ð° Ñ‚Ð° Ð¶Ðµ, Ñ‚Ð°Ð±Ð»Ð¸Ñ†Ñƒ Ð·Ð°Ð½Ð¾Ð²Ð¾ Ð½Ðµ Ð¿ÐµÑ€ÐµÐ¿Ð¸ÑÑ‹Ð²Ð°Ð¹.</p><h2>ÐºÐ°Ðº ÑÑ‚Ð¾ Ñ€Ð°Ð±Ð¾Ñ‚Ð°ÐµÑ‚</h2><p>Ð­Ñ‚Ð¾ Ð°ÐºÑ‚ÑƒÐ°Ð»ÑŒÐ½Ñ‹Ð¹ Ð²Ñ‹Ð±Ñ€Ð°Ð½Ð½Ñ‹Ð¹ ÑÐ¿Ð¸ÑÐ¾Ðº, Ð½Ðµ ÑÑ‚Ñ€Ð°Ð½Ð¸Ñ†Ð° ÑÑ‚Ð°Ñ€Ñ‹Ñ… Ð²ÐµÑ€ÑÐ¸Ð¹ Ð¸ Ð½Ðµ Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ <code>dump.cs</code>. Ð¤Ð°Ð¹Ð» ÑÐ°Ð¼ Ð½Ð¸Ñ‡ÐµÐ³Ð¾ Ð½Ðµ ÑÑ‡Ð¸Ñ‚Ð°ÐµÑ‚. ÐžÐ½ Ð¼ÐµÐ½ÑÐµÑ‚ÑÑ, ÐºÐ¾Ð³Ð´Ð° Ð²Ñ‹ÐºÐ»Ð°Ð´Ñ‹Ð²Ð°ÐµÑ‚ÑÑ Ð½Ð¾Ð²Ñ‹Ð¹ Ð´Ð°Ð¼Ð¿. Ð§Ð¸Ñ‚ ÐºÐ°Ñ‡Ð°ÐµÑ‚ ÐµÐ³Ð¾ Ð½Ð° ÑÑ‚Ð°Ñ€Ñ‚Ðµ Ð¸Ð»Ð¸ Ð¿Ð¾ ÑÐ²Ð¾ÐµÐ¹ ÐºÐ½Ð¾Ð¿ÐºÐµ Ð¸ Ð¼ÐµÐ¶Ð´Ñƒ Ð·Ð°Ð¿ÑƒÑÐºÐ°Ð¼Ð¸ Ð´ÐµÑ€Ð¶Ð¸Ñ‚ Ð¿Ð¾ÑÐ»ÐµÐ´Ð½ÑŽÑŽ ÑƒÐ´Ð°Ñ‡Ð½ÑƒÑŽ ÐºÐ¾Ð¿Ð¸ÑŽ.</p>">
 <h2>how to install</h2>
-<p>The cheat uses one URL: <code>https://hugojrdn12-crypto.github.io/iaxoffsets.github.io/api/offsets.json</code>. On startup send a GET and do not take the response from cache. Parse the JSON. If <code>active</code> is not true, leave the local table alone.</p>
+<p>The cheat uses one URL: <code>https://hugojrdn12-crypto.github.io/offsetsrobrun.github.io/api/offsets.json</code>. On startup send a GET and do not take the response from cache. Parse the JSON. If <code>active</code> is not true, leave the local table alone.</p>
 <p><code>offsets</code> is a name mapped to a number. The names match <code>offsets.hpp</code>: <code>battle_model_ti</code>, <code>cam_pos</code>, and the rest. Use the number in place of the hardcoded constant. Hex values in this response are already converted: <code>0x90</code> arrives as <code>144</code>.</p>
 <p>Write the response to disk. If the network fails, read the last saved file and keep using it. Compare <code>dumped_at</code> with the copy the cheat already has. If the date is the same, do not rewrite the table.</p>
 <h2>how it works</h2>
@@ -102,7 +102,7 @@ async function load() {
   if (!r.ok) throw new Error("offsets.json " + r.status);
   var j = await r.json();
   var text = JSON.stringify(j, null, 2);
-  st.textContent = "ok · " + j.count + " · " + j.dumped_at;
+  st.textContent = "ok Â· " + j.count + " Â· " + j.dumped_at;
   metaEl.innerHTML =
    "<div><b>GET</b> " + esc(url) + "</div>" +
    "<div><b>Game</b> " + esc(j.game) + "</div>" +
@@ -129,3 +129,4 @@ load();
 <script src="../lang.js"></script>
 </body>
 </html>
+
