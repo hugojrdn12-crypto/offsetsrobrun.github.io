@@ -1,6 +1,8 @@
 param(
     [string]$Source,
-    [string]$DumpOut
+    [string]$DumpOut,
+    [string]$DumpedAt,
+    [switch]$NoDumpSync
 )
 
 $ErrorActionPreference = "Stop"
@@ -17,7 +19,9 @@ $dumpDir = $null
 foreach ($c in $dumpCandidates) {
     if ((Test-Path $c) -and (Test-Path (Join-Path $c "dump.cs"))) { $dumpDir = (Resolve-Path $c).Path; break }
 }
-if ($dumpDir) {
+if ($NoDumpSync) {
+    Write-Host "dump sync: ignore (-NoDumpSync)."
+} elseif ($dumpDir) {
     $targetDump = Join-Path $root "dump"
     New-Item -ItemType Directory -Force -Path $targetDump | Out-Null
     foreach ($name in @("dump.cs", "script.json", "il2cpp.h", "stringliteral.json")) {
@@ -53,7 +57,7 @@ if (-not $src) {
 Write-Host ("source offsets: {0}" -f $src)
 $ga = "C:\Program Files (x86)\Steam\steamapps\common\Rob Run\GameAssembly.dll"
 $text = [IO.File]::ReadAllText($src)
-$when = if (Test-Path $ga) { (Get-Item $ga).LastWriteTime.ToString("yyyy-MM-dd HH:mm") } else { (Get-Date).ToString("yyyy-MM-dd HH:mm") }
+$when = if ($DumpedAt) { $DumpedAt } elseif (Test-Path $ga) { (Get-Item $ga).LastWriteTime.ToString("yyyy-MM-dd HH:mm") } else { (Get-Date).ToString("yyyy-MM-dd HH:mm") }
 $banner = @"
 #pragma once
 /* rob run offsets

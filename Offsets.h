@@ -1,21 +1,12 @@
 #pragma once
 /* rob run offsets
-   dumped: 2026-12-11 20:51
+   dumped: 2026-12-12 16:48
    dumper: Il2CppDumper 3.2.1
-*/
-/* rob run offsets
-   dumped: 2026-12-11 20:51
-   dumper: Il2CppDumper 3.2.1
-*/
-/* rob run offsets
-   dumped: 2026-12-07 15:15:00
-   source: InsideExploit/rob-run-sdk @ 27148287
 */
 #include <cstdint>
 
 namespace off {
-    constexpr std::uintptr_t battle_model_ti = 136730128;
-
+    constexpr std::uintptr_t battle_model_ti = 136613352;
     constexpr std::uintptr_t battle_entities = 0x90;
     constexpr std::uintptr_t battle_camera = 0x358;
     constexpr std::uintptr_t battle_input = 0x50;
@@ -52,7 +43,7 @@ namespace off {
     constexpr std::uintptr_t char_shot_interp = 0x108; // BattleCharacterModel.ShotInterpolationModel
     constexpr std::uintptr_t interp_pos = 0x10; // ShotInterpolationModel._transform
     constexpr std::uintptr_t interp_look = 0x1C; // ShotInterpolationModel._lookDirection
-    constexpr std::uintptr_t weapon_descs_ti = 136565328; // WeaponDescriptions TypeInfo
+    constexpr std::uintptr_t weapon_descs_ti = 136448584; // WeaponDescriptions TypeInfo
     constexpr std::uintptr_t weapon_shot_cd = 0x20; // WeaponDescription.ShotCooldown
     constexpr std::uintptr_t battle_shot_auto = 0x1F8;
     constexpr std::uintptr_t battle_shot_single = 0x200;
@@ -71,28 +62,23 @@ namespace off {
     constexpr std::uintptr_t shot_cur_z_auto = 0xA914AA;
     constexpr std::uintptr_t shot_prev_xy_auto = 0xA914B3;
     constexpr std::uintptr_t shot_prev_z_auto = 0xA914BC;
-    constexpr std::uintptr_t spread_fn = 0x436A240; // ApplySpreadToShotDirection
-    constexpr std::uintptr_t spread_mul_x = 0x436A3D4; // ApplySpreadToShotDirection, sx *= spread
-    constexpr std::uintptr_t spread_mul_y = 0x436A402; // sy *= spread
-    constexpr std::uintptr_t recoil_upd = 0xB2F0E0; // SpriteRecoilModelUpdater.Update
-
+    constexpr std::uintptr_t spread_fn = 0x43594E0; // ApplySpreadToShotDirection
+    constexpr std::uintptr_t spread_mul_x = 0x4359674; // ApplySpreadToShotDirection, sx *= spread
+    constexpr std::uintptr_t spread_mul_y = 0x43596A2; // sy *= spread
+    constexpr std::uintptr_t recoil_upd = 0xB2F6A0; // SpriteRecoilModelUpdater.Update
     constexpr std::uintptr_t cam_pos = 0x10;
     constexpr std::uintptr_t cam_fwd = 0x3C;
     constexpr std::uintptr_t cam_right = 0x48;
     constexpr std::uintptr_t cam_up = 0x54;
-
     constexpr std::uintptr_t world_entities = 0x60;
     constexpr std::uintptr_t player = 0xD0;
     constexpr std::uintptr_t battle_characters = 0x18;
     constexpr std::uintptr_t player_server = 0x20;
-
     constexpr std::uintptr_t dict_entries = 0x18;
     constexpr std::uintptr_t entry_key = 8;
     constexpr std::uintptr_t entry_value = 16;
     constexpr std::uintptr_t entry_size = 24;
-
     constexpr std::uintptr_t arr_data = 0x20;
-
     constexpr std::uintptr_t char_id = 0x38;
     constexpr std::uintptr_t char_data = 0x40;
     constexpr std::uintptr_t char_cfg = 0x48;
@@ -103,7 +89,6 @@ namespace off {
     constexpr std::uintptr_t replicated = 0x60;
     constexpr std::uintptr_t repl_pos = 0x10;
     constexpr std::uintptr_t prim_value = 0x18;
-
     constexpr std::uintptr_t updater_ti = 136778792;
     constexpr std::uintptr_t updater_battle = 0xE0;
     constexpr std::uintptr_t updater_global = 0x78;
@@ -111,30 +96,26 @@ namespace off {
     constexpr std::uintptr_t view_content = 0xA8;
     constexpr std::uintptr_t content_value = 0x18;
     constexpr std::uintptr_t cached_ptr = 0x10;
-
     constexpr std::uintptr_t slots = 0x248;
     constexpr std::uintptr_t slot_ents = 0x18;
     constexpr std::uintptr_t slot_data = 0x10;
     constexpr std::uintptr_t slot_nick = 0x30;
     constexpr std::uintptr_t str_len = 0x10;
     constexpr std::uintptr_t str_chars = 0x14;
-
     constexpr std::uintptr_t gc_nsects = 0x86BC1E8; // Boehm GC_n_heap_sects
     constexpr std::uintptr_t gc_sects = 0x86BEB68; // GC_heap_sects {start, bytes}
     constexpr std::uintptr_t gc_max_sects = 0x14000;
-
     constexpr std::uintptr_t peb_ldr = 0x18;
     constexpr std::uintptr_t ldr_list = 0x20;
     constexpr std::uintptr_t mod_base = 0x20;
     constexpr std::uintptr_t mod_size = 0x30;
     constexpr std::uintptr_t mod_name_len = 0x48;
     constexpr std::uintptr_t mod_name = 0x50;
-
     constexpr std::uintptr_t ents_models = 0x50; // BattleEntitiesModel._models
     constexpr std::uintptr_t entity_client = 0x20; // BattleCharacterEntityModel.ClientModel
     constexpr std::uintptr_t client_set_move = 0x30; // CharacterClientModel.SetMovement
     constexpr std::uintptr_t set_move_x = 0x10; // y +0x14, z +0x18, vx +0x1C, vz +0x20, ts +0x28
-    constexpr std::uintptr_t cmcore_ti = 136249544; // CinemachineCore TypeInfo
+    constexpr std::uintptr_t cmcore_ti = 136133432; // CinemachineCore TypeInfo
     constexpr std::uintptr_t il2_statics = 0xB8; // Il2CppClass.static_fields
     constexpr std::uintptr_t cmcore_inst = 0x8; // CinemachineCore.sInstance
     constexpr std::uintptr_t cmcore_brains = 0x10; // CinemachineCore.mActiveBrains
@@ -142,7 +123,7 @@ namespace off {
     constexpr std::uintptr_t list_size = 0x18; // List<T>._size
     constexpr std::uintptr_t brain_cam = 0x50; // CinemachineBrain.m_OutputCamera
     constexpr std::uintptr_t cam_fov = 0x170; // native Camera m_VerticalFOV
-    constexpr std::uintptr_t item_desc_ti = 136905920; // InventoryItemDescriptions TypeInfo
+    constexpr std::uintptr_t item_desc_ti = 136791304; // InventoryItemDescriptions TypeInfo
     constexpr std::uintptr_t slot_ti = 136921832; // InventorySlot TypeInfo
     constexpr std::uintptr_t desc_type = 0x20;
     constexpr std::uintptr_t desc_rarity = 0x30;
@@ -201,7 +182,6 @@ namespace off {
     constexpr std::uintptr_t item_wrap = 0x10; // ItemInHandsModel.Current
     constexpr std::uintptr_t item_data = 0x10; // EquipItemModel._data
     constexpr std::uintptr_t ident_id = 0x10; // Identified.Id
-
     constexpr std::uintptr_t rdm_models = 0x10; // ReadOnlyDictionaryModel._models (generic, dump prints 0x0)
     constexpr std::uintptr_t dm_value = 0x10; // DescriptionModel.Value (generic)
     constexpr std::uintptr_t pm_data = 0x10; // PrimitiveModel._data (generic)
@@ -219,7 +199,6 @@ namespace off {
     constexpr std::uintptr_t w_furn_inv = 0x228;
     constexpr std::uintptr_t w_bloot = 0x238;
     constexpr std::uintptr_t w_bloot_inv = 0x240;
-
     constexpr std::uintptr_t im_slots = 0x18; // InventoryModel.Slots
     constexpr std::uintptr_t ism_item = 0x18; // InventorySlotModel.ItemModel
     constexpr std::uintptr_t isi_data = 0x10; // InventorySlotItemModel._data
@@ -231,7 +210,6 @@ namespace off {
     constexpr std::uintptr_t isp_mod = 0x20;
     constexpr std::uintptr_t dc_mod = 0x10; // closure of InventoryItemDescriptions.New: sellPriceModifier
     constexpr std::uintptr_t dc_ammo = 0x38; // closure of InventoryItemDescriptions.New: ammo
-
     constexpr std::uintptr_t lo_taken = 0x10;
     constexpr std::uintptr_t slo_desc = 0x18;
     constexpr std::uintptr_t rlo_item = 0x18;
@@ -242,7 +220,6 @@ namespace off {
     constexpr std::uintptr_t loid_item_fn = 0x20;
     constexpr std::uintptr_t loid_count = 0x28;
     constexpr std::uintptr_t loid_dur = 0x2C;
-
     constexpr std::uintptr_t loot_tr = 0x20;
     constexpr std::uintptr_t loot_role = 0x38;
     constexpr std::uintptr_t tr_x = 0x10;
@@ -255,7 +232,6 @@ namespace off {
     constexpr std::uintptr_t vli_nick = 0x30;
     constexpr std::uintptr_t vt_inv = 0x20;
     constexpr std::uintptr_t vt_nick = 0x40;
-
     constexpr std::uintptr_t lcd_cd_fn = 0x28;
     constexpr std::uintptr_t lcd_pos = 0x30;
     constexpr std::uintptr_t sb_desc = 0x20;
@@ -266,7 +242,6 @@ namespace off {
     constexpr std::uintptr_t pc_pos = 0x38;
     constexpr std::uintptr_t pc_empty = 0x40;
     constexpr std::uintptr_t pci_inv = 0x18;
-
     constexpr std::uintptr_t sh_desc = 0x18;
     constexpr std::uintptr_t sh_cargo = 0x20;
     constexpr std::uintptr_t lshd_pos = 0x20;
@@ -275,7 +250,6 @@ namespace off {
     constexpr std::uintptr_t cis_cargo = 0x10;
     constexpr std::uintptr_t cd_desc = 0x20;
     constexpr std::uintptr_t cdsc_rare = 0x20;
-
     constexpr std::uintptr_t fl_pos = 0x18;
     constexpr std::uintptr_t fl_fid = 0x50;
     constexpr std::uintptr_t sp_x = 0x10;
@@ -291,7 +265,6 @@ namespace off {
     constexpr std::uintptr_t bli_pages = 0x20;
     constexpr std::uintptr_t bli_nick = 0x38;
     constexpr std::uintptr_t bli_desc = 0x18;
-
     constexpr std::uintptr_t view_custom = 0xB8; // BattleCharacterEntityView.CustomizationView
     constexpr std::uintptr_t cust_lods = 0x20; // CharacterCustomizationView._lods
     constexpr std::uintptr_t lod_beard = 0x20; // LodCharacterView._beardSkinned
@@ -311,32 +284,29 @@ namespace off {
     constexpr std::uintptr_t cust_bald_mat = 0x98;
     constexpr std::uintptr_t cust_bristle_mat = 0xA0;
     constexpr std::uintptr_t cust_brows_mat = 0x78;
-    constexpr std::uintptr_t rend_get_mats = 0x627E730; // Renderer.get_materials
-    constexpr std::uintptr_t rend_set_mats = 0x6280D60; // Renderer.set_materials
-    constexpr std::uintptr_t rend_set_shared = 0x627F530; // Renderer.set_sharedMaterial
-    constexpr std::uintptr_t mat_set_color = 0x62A05D0; // Material.set_color
-    constexpr std::uintptr_t mat_set_shader = 0x62A0F10; // Material.set_shader
-    constexpr std::uintptr_t shader_find = 0x6283B90; // Shader.Find
-    constexpr std::uintptr_t mat_get_shader = 0x62A0510; // Material.get_shader
-    constexpr std::uintptr_t mat_set_int = 0x629D480; // Material.SetInt
-    constexpr std::uintptr_t mat_set_color_name = 0x629C5B0; // Material.SetColor
-    constexpr std::uintptr_t rend_bounds = 0x627FAE0; // Renderer.get_bounds
-    constexpr std::uintptr_t rend_enabled = 0x627FBC0; // Renderer.get_enabled
-    constexpr std::uintptr_t skin_bake = 0x62B6C20; // SkinnedMeshRenderer.BakeMesh
-    constexpr std::uintptr_t skin_root = 0x62B7880; // SkinnedMeshRenderer.get_rootBone
-    constexpr std::uintptr_t mesh_ctor = 0x62B4A80; // Mesh.ctor
-    constexpr std::uintptr_t mesh_readable = 0x62B5280; // Mesh.get_isReadable
-    constexpr std::uintptr_t mesh_vcount = 0x62B58E0; // Mesh.get_vertexCount
-    constexpr std::uintptr_t mesh_vstride = 0x62AB810; // Mesh.GetVertexBufferStride
-    constexpr std::uintptr_t mesh_vptr = 0x62A9130; // Mesh.GetNativeVertexBufferPtr
-    constexpr std::uintptr_t mesh_iptr = 0x62A9070; // Mesh.GetNativeIndexBufferPtr
-    constexpr std::uintptr_t mesh_iformat = 0x62B5140; // Mesh.get_indexFormat
-    constexpr std::uintptr_t mesh_icount = 0x62A73F0; // Mesh.GetIndexCount
-    constexpr std::uintptr_t comp_transform = 0x62EAC50; // Component.get_transform
-    constexpr std::uintptr_t trs_matrix = 0x633DA00; // Transform.get_localToWorldMatrix
-}
-
-namespace bone {
+    constexpr std::uintptr_t rend_get_mats = 0x626CFC0; // Renderer.get_materials
+    constexpr std::uintptr_t rend_set_mats = 0x626F5F0; // Renderer.set_materials
+    constexpr std::uintptr_t rend_set_shared = 0x626DDC0; // Renderer.set_sharedMaterial
+    constexpr std::uintptr_t mat_set_color = 0x628EE60; // Material.set_color
+    constexpr std::uintptr_t mat_set_shader = 0x628F7A0; // Material.set_shader
+    constexpr std::uintptr_t shader_find = 0x6272420; // Shader.Find
+    constexpr std::uintptr_t mat_get_shader = 0x628EDA0; // Material.get_shader
+    constexpr std::uintptr_t mat_set_int = 0x628BD10; // Material.SetInt
+    constexpr std::uintptr_t mat_set_color_name = 0x628AE40; // Material.SetColor
+    constexpr std::uintptr_t rend_bounds = 0x626E370; // Renderer.get_bounds
+    constexpr std::uintptr_t rend_enabled = 0x626E450; // Renderer.get_enabled
+    constexpr std::uintptr_t skin_bake = 0x62A54B0; // SkinnedMeshRenderer.BakeMesh
+    constexpr std::uintptr_t skin_root = 0x62A6110; // SkinnedMeshRenderer.get_rootBone
+    constexpr std::uintptr_t mesh_ctor = 0x62A3310; // Mesh.ctor
+    constexpr std::uintptr_t mesh_readable = 0x62A3B10; // Mesh.get_isReadable
+    constexpr std::uintptr_t mesh_vcount = 0x62A4170; // Mesh.get_vertexCount
+    constexpr std::uintptr_t mesh_vstride = 0x629A0A0; // Mesh.GetVertexBufferStride
+    constexpr std::uintptr_t mesh_vptr = 0x62979C0; // Mesh.GetNativeVertexBufferPtr
+    constexpr std::uintptr_t mesh_iptr = 0x6297900; // Mesh.GetNativeIndexBufferPtr
+    constexpr std::uintptr_t mesh_iformat = 0x62A39D0; // Mesh.get_indexFormat
+    constexpr std::uintptr_t mesh_icount = 0x6295C80; // Mesh.GetIndexCount
+    constexpr std::uintptr_t comp_transform = 0x62D94E0; // Component.get_transform
+    constexpr std::uintptr_t trs_matrix = 0x632C290; // Transform.get_localToWorldMatrix
     constexpr std::uintptr_t head_pos = 0xE8;
     constexpr std::uintptr_t movement_view = 0x20;
     constexpr std::uintptr_t move_transform = 0x20;
@@ -347,29 +317,23 @@ namespace bone {
     constexpr std::uintptr_t trs_size = 0x30;
     constexpr std::uintptr_t hier_ptrs = 0x30; // transform pointer per index
     constexpr std::uintptr_t hier_cnt = 0x28; // pointer to the uint32 node count
-}
-
-namespace il2 {
     constexpr std::uintptr_t arr_len = 0x18; // Il2CppArray.length
     constexpr std::uintptr_t dict_buckets = 0x10; // Dictionary.buckets
-}
-
-namespace cham {
-    constexpr std::uintptr_t cham_ti = 0x8202C20; // RenderingUtils
+    constexpr std::uintptr_t cham_ti = 0x81E6698; // RenderingUtils
     constexpr std::uintptr_t cham_mat = 0x88; // RenderingUtils.s_ErrorMaterial
-    constexpr std::uintptr_t cham_ctor = 0x629F7F0; // Material.ctor(Shader)
-    constexpr std::uintptr_t cham_shared = 0x627F530; // Renderer.set_sharedMaterial
+    constexpr std::uintptr_t cham_ctor = 0x628E080; // Material.ctor(Shader)
+    constexpr std::uintptr_t cham_shared = 0x626DDC0; // Renderer.set_sharedMaterial
     constexpr std::uintptr_t cham_beard = 0x10; // LodCharacterView._beard
     constexpr std::uintptr_t cham_bald_r = 0x58; // LodCharacterView.BaldRenderer
     constexpr std::uintptr_t cham_bristle_r = 0x70; // LodCharacterView.BristleRenderer
-    constexpr std::uintptr_t cham_upd = 0x93DFF0; // BattleEntitiesUpdater.Update
+    constexpr std::uintptr_t cham_upd = 0x93ED80; // BattleEntitiesUpdater.Update
     constexpr std::uintptr_t cham_custom = 0x364D770; // CharacterCustomizationView.Customize
     constexpr std::uintptr_t cham_model = 0xD8;
     constexpr std::uintptr_t cham_color = 0xD0;
-    constexpr std::uintptr_t cham_queue = 0x62A0E10; // Material.set_renderQueue
-    constexpr std::uintptr_t cham_mat_ti = 0x81F9110;
-    constexpr std::uintptr_t cham_skin_ti = 0x8270B00;
-    constexpr std::uintptr_t cham_mesh_ti = 0x82001C0;
+    constexpr std::uintptr_t cham_queue = 0x628F6A0; // Material.set_renderQueue
+    constexpr std::uintptr_t cham_mat_ti = 0x81DCD28;
+    constexpr std::uintptr_t cham_skin_ti = 0x82542C0;
+    constexpr std::uintptr_t cham_mesh_ti = 0x81E3DD0;
     constexpr std::uintptr_t cham_sex_ti = 0x825CBF0;
     constexpr std::uintptr_t cham_res_ti = 0x82106D8;
 }
